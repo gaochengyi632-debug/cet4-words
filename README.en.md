@@ -16,8 +16,8 @@
 - **Phone-friendly loop**: reply `forgot: abandon, benefit` (or `all remembered`), send a
   `new words:` mail, or attach a photo of a word list — nothing else to do on the computer.
 - **Optional AI**: plug any OpenAI-compatible endpoint to auto-fill phonetics, meanings,
-  examples and mnemonics; also used to OCR word-list photos. Leave the key empty and
-  everything still works.
+  examples and mnemonics, and to OCR word-list photos. **Everything else works without a key**
+  — you just type the meaning yourself and add words by mail instead of by photo.
 - **Your data stays yours**: SQLite + local config, mail goes through your own mailbox.
 
 Preview: open [`docs/sample-review.html`](docs/sample-review.html).
