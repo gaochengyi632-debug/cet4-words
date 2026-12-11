@@ -1,0 +1,10 @@
+# /etc/cron.d/cet4words  （或 crontab -e 里加同样的两行）
+#
+# 把 /opt/cet4-words 换成你 clone 下来的目录；
+# cron 里的 PATH 很短，建议写 python3 的绝对路径（which python3）。
+
+# 每天 07:30 发今天的复习邮件（内部有「一天只发一次」保护，重复跑不会重复发）
+30 7 * * *   youruser  cd /opt/cet4-words && /usr/bin/python3 vocab.py daily >> logs/cron.log 2>&1
+
+# 每 20 分钟收一次信：手机回的回执、新词邮件、拍照的图片
+*/20 * * * * youruser  cd /opt/cet4-words && /usr/bin/python3 vocab.py mail >> logs/cron.log 2>&1

@@ -1,0 +1,8 @@
+[Unit]
+Description=CET-4 words: build and send today's review mail
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/cet4-words
+ExecStart=/usr/bin/python3 vocab.py daily

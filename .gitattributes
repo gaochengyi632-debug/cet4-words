@@ -1,0 +1,5 @@
+# 统一换行符：仓库里存 LF，Windows 脚本检出时用 CRLF
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf

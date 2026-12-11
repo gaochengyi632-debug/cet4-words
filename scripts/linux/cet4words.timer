@@ -1,0 +1,11 @@
+[Unit]
+Description=CET-4 words: daily review mail
+
+[Timer]
+# 想换时间就改这里；Persistent=true = 关机/睡眠错过了，开机后补发一次
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

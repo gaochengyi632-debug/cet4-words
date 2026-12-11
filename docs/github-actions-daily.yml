@@ -1,0 +1,55 @@
+# ============================================================
+#  复制本文件的内容到仓库的 .github/workflows/daily.yml
+#  就能让 GitHub 的服务器每天帮你跑，一台电脑都不用开。
+#
+#  事先在  Settings → Secrets and variables → Actions  里加：
+#    VOCAB_SENDER      你的邮箱，例如 you@qq.com
+#    VOCAB_AUTH_CODE   邮箱授权码（不是登录密码）
+#    DEEPSEEK_API_KEY  （可选）AI Key，拍照录词/自动补释义要用
+#
+#  想改发送时间就改下面的 cron —— 注意是 UTC：
+#    北京时间 07:30 = 前一天 23:30 UTC
+# ============================================================
+name: daily-review
+
+on:
+  schedule:
+    - cron: "30 23 * * *"
+  workflow_dispatch:        # 也可以在网页上手动点一下
+
+permissions:
+  contents: write           # 需要把词库提交回仓库
+
+concurrency: daily-review   # 同一时间只跑一份
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 收信 + 发信
+        env:
+          # 邮箱、授权码都从 Secrets 进来，仓库里不留任何密钥
+          VOCAB_SENDER: ${{ secrets.VOCAB_SENDER }}
+          VOCAB_RECIPIENTS: ${{ secrets.VOCAB_SENDER }}
+          VOCAB_AUTH_CODE: ${{ secrets.VOCAB_AUTH_CODE }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python vocab.py daily
+
+      - name: 把词库提交回仓库（下次运行接着用）
+        run: |
+          git config user.name  "cet4-bot"
+          git config user.email "cet4-bot@users.noreply.github.com"
+          if [ -f data/words.db ]; then
+            git add -f data/words.db
+            if ! git diff --staged --quiet; then
+              git commit -m "chore: review $(date -u +%F)"
+              git push
+            fi
+          fi
