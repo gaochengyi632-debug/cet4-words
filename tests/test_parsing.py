@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """解析逻辑的单元测试：不连邮箱、不碰词库、不调 AI。
 
     python -m unittest discover -s tests -v
